@@ -1,0 +1,130 @@
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f2">
+  <meta name="description" content="Find your next favorite meal with Saffron & Sage: simple, seasonal recipes for everyday cooking.">
+  <title>Saffron & Sage — Recipes for real life</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Saffron and Sage home">
+      <span class="brand-mark" aria-hidden="true">✳</span>
+      <span>saffron <span class="brand-amp">&</span> sage</span>
+    </a>
+    <a class="header-link" href="#recipes">Explore recipes <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <p class="eyebrow">Good food, made simple</p>
+        <h1 id="hero-title">A little inspiration<br>for your <em>everyday table.</em></h1>
+        <p class="hero-copy">Seasonal favorites, unfussy ingredients, and recipes worth sharing.</p>
+        <a class="button button-light" href="#recipes">Find your next meal <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-note" aria-hidden="true">
+        <span>Cook something<br>lovely today</span>
+        <span class="note-sparkle">✳</span>
+      </div>
+    </section>
+
+    <section class="recipe-section" id="recipes" aria-labelledby="recipes-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">From our kitchen to yours</p>
+          <h2 id="recipes-title">Recipes to come back to</h2>
+        </div>
+        <p class="section-intro">Easygoing, feel-good food for any kind of day.</p>
+      </div>
+
+      <div class="controls">
+        <label class="search-box">
+          <span class="visually-hidden">Search recipes</span>
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="search-input" type="search" placeholder="Search recipes or ingredients…" autocomplete="off">
+          <span class="search-hint" aria-hidden="true">⌘ K</span>
+        </label>
+        <button class="favorites-toggle" id="favorites-toggle" type="button" aria-pressed="false">
+          <span aria-hidden="true">♡</span> My favorites
+        </button>
+      </div>
+
+      <nav class="category-list" aria-label="Filter recipes by category">
+        <button class="category-chip is-active" type="button" data-category="All" aria-pressed="true">All recipes</button>
+        <button class="category-chip" type="button" data-category="Breakfast" aria-pressed="false">Breakfast</button>
+        <button class="category-chip" type="button" data-category="Lunch" aria-pressed="false">Lunch</button>
+        <button class="category-chip" type="button" data-category="Dinner" aria-pressed="false">Dinner</button>
+        <button class="category-chip" type="button" data-category="Dessert" aria-pressed="false">Dessert</button>
+        <button class="category-chip" type="button" data-category="Vegetarian" aria-pressed="false">Vegetarian</button>
+      </nav>
+
+      <div class="results-meta">
+        <p id="results-count" aria-live="polite"></p>
+        <button class="clear-filters" id="clear-filters" type="button">Clear filters</button>
+      </div>
+
+      <div class="recipe-grid" id="recipe-grid" aria-live="polite"></div>
+
+      <div class="empty-state" id="empty-state" hidden>
+        <span class="empty-icon" aria-hidden="true">✳</span>
+        <h3>No recipes found just yet</h3>
+        <p>Try another search or clear your filters to see everything.</p>
+        <button class="button button-dark" id="empty-reset" type="button">Show all recipes</button>
+      </div>
+    </section>
+
+    <section class="closing-banner" aria-label="A note from our kitchen">
+      <span class="closing-sparkle" aria-hidden="true">✳</span>
+      <p>Make room for one more at the table.</p>
+      <a href="#recipes">Find something delicious <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#">
+      <span class="brand-mark" aria-hidden="true">✳</span>
+      <span>saffron <span class="brand-amp">&</span> sage</span>
+    </a>
+    <p>Made for the joy of eating well.</p>
+    <span>© <span id="current-year"></span> Saffron & Sage</span>
+  </footer>
+
+  <dialog class="recipe-dialog" id="recipe-dialog" aria-labelledby="dialog-title">
+    <button class="dialog-close" id="dialog-close" type="button" aria-label="Close recipe">×</button>
+    <div class="dialog-layout">
+      <div class="dialog-image-wrap">
+        <img id="dialog-image" src="" alt="">
+      </div>
+      <div class="dialog-content">
+        <p class="eyebrow" id="dialog-category"></p>
+        <h2 id="dialog-title"></h2>
+        <p class="dialog-description" id="dialog-description"></p>
+        <div class="dialog-facts">
+          <span><strong id="dialog-time"></strong> total</span>
+          <span><strong id="dialog-difficulty"></strong> difficulty</span>
+        </div>
+        <div class="dialog-columns">
+          <section>
+            <h3>Ingredients</h3>
+            <ul class="ingredient-list" id="dialog-ingredients"></ul>
+          </section>
+          <section>
+            <h3>How to make it</h3>
+            <ol class="instruction-list" id="dialog-instructions"></ol>
+          </section>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
+```
+
+=== FILE: styles.css ===
